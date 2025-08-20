@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Dancing+Script:wght@400..700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Exo:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Michroma&family=PT+Sans+Narrow:wght@400;700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background-color: black;" >
+        <h1 id="output" class="d-flex justify-content-center align-items-center" style="font-size: 130px; font-family: Pixelify Sans; color: palevioletred;">HH:MM:SS: AM</h1>
+
+    </div>
+
+</body>
+<script>
+    const getDateTime=()=>{
+        let output=document.getElementById('output')
+        const localtime =new Date()
+        console.log(localtime);
+        let hours=localtime.getHours()
+        let minutes=localtime.getMinutes()
+        let seconds=localtime.getSeconds()
+        console.log(hours,minutes,seconds);
+        let session = 'AM'
+        if(hours>12){
+            session='PM'
+            hours=hours  - 12
+        }
+if(hours<10){
+    hours='0'+hours
+}
+if(minutes<10){
+    hours='0'+minutes
+}
+if(seconds<10){
+    hours='0'+seconds
+}
+output.innerHTML=`${hours}:${minutes}:${seconds}:${session}`
+setTimeout(()=>{
+    getDateTime()
+},1000);
+
+        
+
+    }
+    getDateTime()
+</script>
+</html>
